@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased;
+  }
+  ::selection {
+    @apply bg-primary-200 text-primary-900;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700
+           text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200
+           shadow-premium hover:shadow-premium-lg active:scale-[0.97];
+  }
+  .btn-secondary {
+    @apply bg-white/80 backdrop-blur-sm hover:bg-white text-primary-700 font-semibold py-3 px-6 rounded-xl
+           border border-primary-200/50 transition-all duration-200 active:scale-[0.97]
+           shadow-sm hover:shadow-md;
+  }
+  .btn-premium {
+    @apply bg-transparent text-primary-600 font-semibold py-3 px-6 rounded-xl
+           border-2 border-primary-400/40 hover:border-primary-500 transition-all duration-200
+           active:scale-[0.97] hover:shadow-premium;
+  }
+  .card {
+    @apply bg-white/90 backdrop-blur-sm rounded-2xl shadow-card p-6 transition-all duration-300
+           border border-white/40 hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+  .card-premium {
+    @apply card relative overflow-hidden;
+  }
+  .card-premium::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary-400 via-gold-400 to-primary-500;
+  }
+  .card-glass {
+    @apply bg-white/70 backdrop-blur-md rounded-2xl shadow-glass p-6 transition-all duration-300
+           border border-white/50 hover:shadow-premium;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200/80 bg-white/80
+           focus:border-primary-400 focus:ring-2 focus:ring-primary-200/50 focus:outline-none
+           transition-all duration-200 text-lg;
+  }
+  .input-field::placeholder {
+    @apply text-gray-400;
+  }
+  .senior-text {
+    @apply text-lg leading-relaxed;
+  }
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200
+           text-cream-100 hover:text-white hover:bg-white/10;
+  }
+  .nav-link.active {
+    @apply bg-white/15 text-white font-semibold shadow-sm border-l-2 border-gold-400;
+  }
+  .sidebar-quote {
+    @apply text-xs text-gold-300/80 text-center mb-4 italic font-gujarati-serif;
+  }
+  .mood-btn {
+    @apply text-4xl p-4 rounded-2xl transition-all duration-200 hover:scale-110 active:scale-95
+           bg-white/50 hover:bg-white/80 backdrop-blur-sm;
+  }
+  .mood-btn.selected {
+    @apply ring-4 ring-primary-400 scale-110 bg-white;
+  }
+  .stat-card {
+    @apply card-premium;
+  }
+  .stat-value {
+    @apply text-3xl font-bold text-gray-800;
+  }
+  .stat-label {
+    @apply text-sm text-gray-500 mt-1;
+  }
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/50;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-primary {
+    @apply badge bg-primary-100 text-primary-800;
+  }
+  .badge-success {
+    @apply badge bg-emerald-100 text-emerald-800;
+  }
+  .badge-warning {
+    @apply badge bg-amber-100 text-amber-800;
+  }
+  .badge-danger {
+    @apply badge bg-red-100 text-red-800;
+  }
+  .badge-info {
+    @apply badge bg-blue-100 text-blue-800;
+  }
+  .section-title {
+    @apply text-lg font-bold text-gray-800 mb-4 flex items-center gap-2;
+  }
+  .loading-shimmer {
+    @apply bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 bg-[length:200%_100%] animate-shimmer rounded;
+  }
+}
+
+@layer utilities {
+  .bg-sidebar-gradient {
+    background: linear-gradient(180deg, #4A1515 0%, #6B2020 30%, #8B3A3A 60%, #4A1515 100%);
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-primary-800;
+  }
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-500 to-primary-500;
+  }
+}
